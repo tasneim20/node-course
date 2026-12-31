@@ -12,14 +12,21 @@ const {
   createCategories,
   updateCategory,
   deleteCategory,
+  uploadCategoryImage,
+  resizeImage,
 } = require("../services/categoryService");
 
+const subCategoryRoute = require("./subCategoryRoute");
+
 const router = express.Router();
+
+// Nested route: /api/v1/categories/:categoryId/subcategories
+router.use("/:categoryId/subcategories", subCategoryRoute);
 
 router
   .route("/")
   .get(getCategories)
-  .post(createCategoryValidator, createCategories);
+  .post(uploadCategoryImage, resizeImage, createCategoryValidator, createCategories);
 
 router
   .route("/:id")
@@ -28,6 +35,6 @@ router
 
     getCategory,
   )
-  .put(updateCategoryValidator, updateCategory)
+  .put(uploadCategoryImage, resizeImage, updateCategoryValidator, updateCategory)
   .delete(deleteCategoryValidator, deleteCategory);
 module.exports = router;

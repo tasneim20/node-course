@@ -22,4 +22,10 @@ const subCategorySchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+// Populate the parent category on every find query
+subCategorySchema.pre(/^find/, function (next) {
+  this.populate({ path: "category", select: "name -_id" });
+  next();
+});
+
 module.exports = mongoose.model("SubCategory", subCategorySchema);

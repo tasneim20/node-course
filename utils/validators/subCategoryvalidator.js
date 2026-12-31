@@ -1,6 +1,15 @@
 const { check } = require("express-validator");
 const validatorMiddleware = require("../../middlewares/validatorMiddleware");
 
+// Used on the nested routes to reject a malformed :categoryId early
+exports.nestedCategoryIdValidator = [
+  check("categoryId")
+    .optional()
+    .isMongoId()
+    .withMessage("invalid category id format"),
+  validatorMiddleware,
+];
+
 exports.getSubCategoryValidator = [
   check("id").isMongoId().withMessage("invalid subcategory id format"),
   validatorMiddleware,
