@@ -20,6 +20,16 @@ const categorySchema = new mongoose.Schema(
 );
 //create module
 
-const CategoryModel = mongoose.model("category", categorySchema);
+// Store only the file name in the DB, but always return a full URL
+const setImageURL = (doc) => {
+  if (doc.image && !doc.image.startsWith("http")) {
+    doc.image = `${process.env.BASE_URL}/categories/${doc.image}`;
+  }
+};
+
+categorySchema.post("init", setImageURL);
+categorySchema.post("save", setImageURL);
+
+const CategoryModel = mongoose.model("Category", categorySchema);
 
 module.exports = CategoryModel;

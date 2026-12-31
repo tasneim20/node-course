@@ -6,6 +6,8 @@ const {
   getSubCategory,
   updateSubCategory,
   deleteSubCategory,
+  setCategoryIdToBody,
+  createFilterObj,
 } = require("../services/subCategoryService");
 
 const {
@@ -13,14 +15,19 @@ const {
   getSubCategoryValidator,
   updateSubCategoryValidator,
   deleteSubCategoryValidator,
+  nestedCategoryIdValidator,
 } = require("../utils/validators/subCategoryvalidator");
 
-const router = express.Router();
+// mergeParams lets this router read :categoryId from the parent router
+const router = express.Router({ mergeParams: true });
+
+router.use(nestedCategoryIdValidator);
 
 router
   .route("/")
-  .post(createSubCategoryValidator, createSubCategory)
-  .get(getSubCategories);
+  .post(setCategoryIdToBody, createSubCategoryValidator, createSubCategory)
+  .get(createFilterObj, getSubCategories);
+
 router
   .route("/:id")
   .get(getSubCategoryValidator, getSubCategory)
